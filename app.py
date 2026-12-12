@@ -20,7 +20,7 @@ def health():
 @app.post("/orders")
 async def create_order(payload: OrderRequest):
     async with httpx.AsyncClient(timeout=5.0) as client:
-        stock = await client.post(f"{INVENTORY_URL}/reservations", json={"product_id": payload.product_id, "quantity": payload.quantity})
+        stock = await client.post(f"{INVENTORY_URL}/reservations", json={"product_id": payload.product_id, "qty": payload.quantity})
         if stock.is_error:
             raise HTTPException(status_code=409, detail="Inventory reservation failed")
         payment = await client.post(f"{PAYMENTS_URL}/payments", json={"customer_id": payload.customer_id, "order_id": "demo-order", "amount": payload.amount})
